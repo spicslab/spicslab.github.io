@@ -16,7 +16,7 @@
         <li>온디바이스 LLM jailbreaking (1월~6월 예정)</li>
       </ul>
     </li>
-    <li>Our lab is part of a Joint Task Force (w. several university and company research labs) that works on the realization of end-to-end Secure AI as a service. There are two main tracks, <strong style="color:#7245BA">AI-DLP</strong> and <strong style="color:#1941D4">Secure Harness</strong>. If interested, same with other research fields -- read the contact page, and send the PI an email.</li>
+    <li>본 연구실은 여러 대학·기업 연구실과 함께 end-to-end Secure AI-as-a-Service 구현을 위한 공동 태스크포스에 참여하고 있습니다. 주요 트랙은 <strong style="color:#7245BA">AI-DLP</strong>(LLM 서비스의 프롬프트 정제·데이터 유출 방지)와 <strong style="color:#1941D4">Secure Harness</strong>(에이전트 워크플로 가드레일) 두 가지입니다. 이 주제나 다른 연구 주제에 관심 있으면 <a href="https://spicslab.github.io/contact/">contact 페이지</a>를 읽고 PI에게 이메일 주세요.</li>
   </ol>
 </div>
 
@@ -114,7 +114,7 @@ We look forward to meeting you.
 <details>
   <summary>Show More</summary>
 <li><strong>[Sep. 2026]</strong> Prof Nam gave a talk at OSIA Workshop.</li>
-<li><strong>[Aug. 2026]</strong> Prof Nam gave a talk at KIISC WDSC Workshop.</li>
+<li><strong>[Aug. 2026]</strong> Prof Nam gave a talk at KIISE WDSC Workshop.</li>
 <li><strong>[Aug. 2026]</strong> Prof Nam joins the Program Committee of Usenix Security 2027.</li>
 <li><strong>[Jun. 2026]</strong> Prof Nam joins the Program Committee of ASIACCS 2027.</li>
 <li><strong>[Mar. 2026]</strong> HEPIC is accepted to ASPLOS 2026. See you in Pittsburgh.</li>
