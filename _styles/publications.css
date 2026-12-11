@@ -167,4 +167,8 @@ details.pub-section {
   text-transform: capitalize;
 }
 
+.team-section > .pub-body {
+  text-align: center;
+}
+
 /*# sourceMappingURL=publications.css.map */

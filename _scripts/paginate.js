@@ -212,7 +212,8 @@
   const openFromHash = () => {
     const id = window.location.hash.replace("#", "");
     if (!id) return;
-    const section = document.getElementById(id)?.closest(sectionSelector);
+    // any folded section, paged (publications) or not (team groups)
+    const section = document.getElementById(id)?.closest("details");
     if (section) section.open = true;
   };
 
