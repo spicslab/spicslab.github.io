@@ -177,3 +177,10 @@ details.pub-section {
 .citation-compact-venue .citation-publisher {
   text-transform: capitalize;
 }
+
+// foldable team groups (see _includes/team-list.html): the base details style
+// is left-aligned, but member portraits should stay centered like before
+
+.team-section > .pub-body {
+  text-align: center;
+}

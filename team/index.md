@@ -13,30 +13,36 @@ nav:
 - Familiar with security/privacy research and want to participate in on-going grad. student level projects
 - and so on. But please consult the PI first.
 
-## Principal Investigator
-
 {% include section.html %}
 
-{% include list.html data="members" component="portrait" filter="role == 'pi'" %}
+{%
+  include team-list.html
+  title="Principal Investigator"
+  id="principal-investigator"
+  filter="role == 'pi'"
+  open=true
+%}
 
+{%
+  include team-list.html
+  title="PhD Students"
+  id="phd-students"
+  filter="role == 'phd'"
+%}
 
-## PhD Students
+{%
+  include team-list.html
+  title="MS Students"
+  id="ms-students"
+  filter="role == 'ms'"
+%}
 
-{% include section.html %}
-
-{% include list.html data="members" component="portrait" filter="role == 'phd'" %}
-
-## MS Students
-
-{% include section.html %}
-
-{% include list.html data="members" component="portrait" filter="role == 'ms'" %}
-
-## Interns
-
-{% include section.html %}
-
-{% include list.html data="members" component="portrait" filter="role == 'intern'" %}
+{%
+  include team-list.html
+  title="Interns"
+  id="interns"
+  filter="role == 'intern'"
+%}
 
 
 {% include section.html %}
