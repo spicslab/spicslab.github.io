@@ -8,10 +8,12 @@
   <strong style="color:#7245BA">Notice</strong>
   <ol class="notice-list" start="0">
     <li>연구실 인턴/석사/박사 지원자는 공지 아래 본문 및 <a href="https://spicslab.github.io/contact/">contact 페이지</a> 참고</li>
-    <li><strong style="color:#e74d3c">기업 인턴십 모집</strong>
+    <li><strong style="color:#e74d3c">기업/연구소 인턴십 모집</strong> (구체적인 건 PI에게 문의)
       <ul class="notice-sublist">
-        <li>멀티 에이전트 시스템 보안 (하네스 보안) (9월-12월)</li>
-        <li>PQC framework 개발</li>
+        <li>AI 데이터센터 자산 관제 (12월 말 ~ 끝날 때까지)</li>
+        <li>AI-DLP (2월~8월 예정)</li>
+        <li>TEE 기반 AI 서비스 개발 (2월~8월 예정)</li>
+        <li>온디바이스 LLM jailbreaking (1월~6월 예정)</li>
       </ul>
     </li>
     <li>Our lab is part of a Joint Task Force (w. several university and company research labs) that works on the realization of end-to-end Secure AI as a service. There are two main tracks, <strong style="color:#7245BA">AI-DLP</strong> and <strong style="color:#1941D4">Secure Harness</strong>. If interested, same with other research fields -- read the contact page, and send the PI an email.</li>
@@ -111,7 +113,7 @@ We look forward to meeting you.
 <li><strong>[Sep. 2026]</strong> Prof Nam joins the Program Committee of DATE 2027.</li>
 <details>
   <summary>Show More</summary>
-<li><strong>[Aug. 2026]</strong> Prof Nam gave a talk at OSIA Workshop.</li>
+<li><strong>[Sep. 2026]</strong> Prof Nam gave a talk at OSIA Workshop.</li>
 <li><strong>[Aug. 2026]</strong> Prof Nam gave a talk at KIISC WDSC Workshop.</li>
 <li><strong>[Aug. 2026]</strong> Prof Nam joins the Program Committee of Usenix Security 2027.</li>
 <li><strong>[Jun. 2026]</strong> Prof Nam joins the Program Committee of ASIACCS 2027.</li>
