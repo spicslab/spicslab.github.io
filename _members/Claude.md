@@ -1,7 +1,7 @@
 ---
 name: Claude
 image: images/people/claude.png
-description: PhD student
+description: PhD Student
 role: phd
 links:
   home-page: https://claude.ai/login

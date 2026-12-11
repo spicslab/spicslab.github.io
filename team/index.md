@@ -19,29 +19,22 @@ nav:
   include team-list.html
   title="Principal Investigator"
   id="principal-investigator"
-  filter="role == 'pi'"
+  roles="pi"
   open=true
 %}
 
 {%
   include team-list.html
-  title="PhD Students"
-  id="phd-students"
-  filter="role == 'phd'"
-%}
-
-{%
-  include team-list.html
-  title="MS Students"
-  id="ms-students"
-  filter="role == 'ms'"
+  title="Students"
+  id="students"
+  roles="phd,ms"
 %}
 
 {%
   include team-list.html
   title="Interns"
   id="interns"
-  filter="role == 'intern'"
+  roles="intern"
 %}
 
 

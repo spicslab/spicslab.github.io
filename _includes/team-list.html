@@ -2,9 +2,9 @@
   foldable member group, in the style of pub-list.html (see team/index.md).
 
   params:
-    title   heading text, e.g. "PhD Students"
+    title   heading text, e.g. "Students"
     id      url anchor for the section (defaults to slugified title)
-    filter  ruby expression to select members, e.g. "role == 'phd'"
+    roles   comma-separated member roles, listed in this order, e.g. "phd,ms"
     open    true to start unfolded (default: folded)
 
   folding styles are shared with the publication sections in
@@ -13,12 +13,14 @@
 {% endcomment %}
 
 {% assign id = include.id | default: include.title | slugify %}
-{% assign emptyarray = "" | split: "," %}
-{% assign members = site.data.members
-  | default: site.members
-  | default: emptyarray
-  | data_filter: include.filter
-%}
+{% assign roles = include.roles | split: "," %}
+
+{% assign count = 0 %}
+{% for role in roles %}
+  {% assign role_name = role | strip %}
+  {% assign role_members = site.members | where: "role", role_name %}
+  {% assign count = count | plus: role_members.size %}
+{% endfor %}
 
 <div class="pub-section-wrapper">
 <details
@@ -28,16 +30,20 @@
 >
   <summary class="pub-summary">
     <h2 class="pub-heading">{{ include.title }}</h2>
-    <span class="pub-count">({{ members.size }})</span>
+    <span class="pub-count">({{ count }})</span>
   </summary>
 
   <div class="pub-body">
-    {%
-      include list.html
-      data="members"
-      component="portrait"
-      filter=include.filter
-    %}
+    {% for role in roles %}
+      {% assign role_name = role | strip %}
+      {% capture role_filter %}role == '{{ role_name }}'{% endcapture %}
+      {%
+        include list.html
+        data="members"
+        component="portrait"
+        filter=role_filter
+      %}
+    {% endfor %}
   </div>
 </details>
 </div>

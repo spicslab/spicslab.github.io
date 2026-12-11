@@ -1,7 +1,7 @@
 ---
 name: ChatGPT
 image: images/people/chatgpt.png
-description: PhD student
+description: PhD Student
 role: phd
 links:
   home-page: https://chatgpt.com/auth/login?sso
