@@ -12,7 +12,8 @@
   align-items: center;
   flex-direction: column;
   margin: 20px;
-  width: 175px;
+  // about 70% of the template's original 175px
+  width: 120px;
   max-width: calc(100% - 20px - 20px);
   text-decoration: none;
 }
@@ -40,7 +41,8 @@
   border-radius: 999px;
   background: var(--background);
   box-shadow: var(--shadow);
-  transform: translate(14%, 14%);
+  // hang over the top-left corner of the square photo
+  transform: translate(-25%, -25%);
 }
 
 .portrait[data-style="small"] .icon {
@@ -54,9 +56,10 @@
 
 .portrait-image {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   aspect-ratio: 1 / 1;
-  border-radius: 999px;
+  // square photo with the site's usual slightly rounded corners
+  border-radius: var(--rounded);
   object-fit: cover;
   box-shadow: var(--shadow);
 }
@@ -71,9 +74,17 @@
   font-weight: var(--semi-bold);
 }
 
+// english name under a korean one (see name_ko in _includes/portrait.html)
+.portrait-name-en {
+  font-family: var(--heading);
+  font-size: 0.85rem;
+  line-height: var(--compact);
+}
+
 .portrait[data-style="tiny"] {
   .portrait-description,
-  .portrait-affiliation {
+  .portrait-affiliation,
+  .portrait-name-en {
     display: none;
   }
 }

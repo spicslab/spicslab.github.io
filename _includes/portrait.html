@@ -1,3 +1,10 @@
+{% comment %}
+  member card. if the member's front matter has name_ko (korean name), it is
+  shown as the main name with the english name (name) under it; members
+  without it just show name. name stays the english one everywhere else
+  (search aliases, project participants, alt text).
+{% endcomment %}
+
 {% if include.lookup %}
   {% assign member = site.members 
     | where_exp: "member", "member.slug == include.lookup"
@@ -32,8 +39,13 @@
 
     {% if member.name %}
       <span class="portrait-name">
-        {{ member.name }}
+        {{ member.name_ko | default: member.name }}
       </span>
+      {% if member.name_ko %}
+        <span class="portrait-name-en">
+          {{ member.name }}
+        </span>
+      {% endif %}
     {% endif %}
 
     {% if member.description or type %}
@@ -44,7 +56,7 @@
 
     {% if member.affiliation %}
       <span class="portrait-affiliation">
-        {{ member.affiliation }}
+        {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
       </span>
     {% endif %}
   </a>
