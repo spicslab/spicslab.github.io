@@ -1,8 +1,16 @@
 {% comment %}
-  member card. if the member's front matter has name_ko (korean name), it is
-  shown as the main name with the english name (name) under it; members
-  without it just show name. name stays the english one everywhere else
-  (search aliases, project participants, alt text).
+  member card.
+
+  name_ko (optional front matter) is shown as the main name; name (the
+  english one) stays what search aliases, project participants and alt text
+  use.
+
+  style="card" (team page grids; team-list.html passes it through list.html)
+  keeps the card short: the korean name only, and one line under it, which
+  is the affiliation when there is one (interns: their home university,
+  visitors: their institution) and otherwise the description (students:
+  "MS Student"). the full card on a member's own page (lookup) shows the
+  english name, description and affiliation.
 {% endcomment %}
 
 {% if include.lookup %}
@@ -15,6 +23,11 @@
 {% endif %}
 
 {% assign type = site.data.types[member.role] %}
+
+{% assign card = false %}
+{% if include.style == "card" %}
+  {% assign card = true %}
+{% endif %}
 
 <div class="portrait-wrapper">
   <a
@@ -42,22 +55,29 @@
         {{ member.name_ko | default: member.name }}
       </span>
       {% if member.name_ko %}
-        <span class="portrait-name-en">
-          {{ member.name }}
-        </span>
+        {% unless card %}
+          <span class="portrait-name-en">
+            {{ member.name }}
+          </span>
+        {% endunless %}
       {% endif %}
     {% endif %}
 
-    {% if member.description or type %}
-      <span class="portrait-description">
-        {{ member.description | default: type.description }}
-      </span>
-    {% endif %}
-
-    {% if member.affiliation %}
+    {% if card and member.affiliation %}
       <span class="portrait-affiliation">
         {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
       </span>
+    {% else %}
+      {% if member.description or type %}
+        <span class="portrait-description">
+          {{ member.description | default: type.description }}
+        </span>
+      {% endif %}
+      {% if member.affiliation %}
+        <span class="portrait-affiliation">
+          {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
+        </span>
+      {% endif %}
     {% endif %}
   </a>
 </div>
