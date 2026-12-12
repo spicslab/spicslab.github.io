@@ -4,8 +4,8 @@ layout: default
 
 {% comment %}
   every member page gets "Publications" and "Projects" buttons under the
-  portrait. they open those pages filtered by the member's name (and aliases,
-  if any) through the ?search= url param that _scripts/search.js reads on
+  portrait. they open those pages filtered by the member's name (plus aliases
+  and the korean name, if any; quoted phrases are OR-ed by search.js) through the ?search= url param that _scripts/search.js reads on
   load, so only entries naming this member are shown.
 {% endcomment %}
 
@@ -16,6 +16,9 @@ layout: default
   | split: ","
   | array_filter
 %}
+{% if page.name_ko %}
+  {% assign aliases = aliases | push: page.name_ko %}
+{% endif %}
 
 {% capture query -%}
   {% for alias in aliases %}"{{ alias }}"{% unless forloop.last %} {% endunless %}{% endfor %}
