@@ -68,16 +68,22 @@
         {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
       </span>
     {% else %}
-      {% if member.description or type %}
-        <span class="portrait-description">
-          {{ member.description | default: type.description }}
-        </span>
-      {% endif %}
-      {% if member.affiliation %}
-        <span class="portrait-affiliation">
-          {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
-        </span>
-      {% endif %}
+      {% comment %}
+        the pi's title and institution are on the team page profile block;
+        in this narrow card they would just wrap, so the pi shows the name only.
+      {% endcomment %}
+      {% unless member.role == "pi" %}
+        {% if member.description or type %}
+          <span class="portrait-description">
+            {{ member.description | default: type.description }}
+          </span>
+        {% endif %}
+        {% if member.affiliation %}
+          <span class="portrait-affiliation">
+            {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
+          </span>
+        {% endif %}
+      {% endunless %}
     {% endif %}
   </a>
 </div>
