@@ -1,5 +1,6 @@
 ---
 name: Jaehak Shim
+name_ko: 심재학
 image: images/characters/apprentice_undergrad_intern.jpg
 role: intern
 description: Intern
@@ -8,4 +9,4 @@ arrival: 2026-09-16
 ---
 
 Participating Topic:
-- Prompt Privacy
+- Privacy Enhancing Techniques

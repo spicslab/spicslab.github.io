@@ -1,11 +1,14 @@
 ---
 name: Wonhee Kim
-image: images/characters/apprentice_undergrad_intern.jpg
-role: intern
-description: Intern
-affiliation: Kyung Hee University
+name_ko: 김원희
+image: images/characters/alumni_graduate.jpg
+role: alumni
+description: Undergraduate Intern, Kyung Hee University
+affiliation: National Cancer Center
 arrival: 2026-05-03
 ---
 
-Participating Topic:
+Wonhee Kim worked with us as an undergraduate intern from Kyung Hee University and is now at the National Cancer Center.
+
+Worked on:
 - Secure Harness Design
