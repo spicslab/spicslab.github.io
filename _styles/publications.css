@@ -198,4 +198,80 @@ details.pub-section {
   color: var(--gray);
 }
 
+.team-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.team-profile-image {
+  flex-shrink: 0;
+  width: 180px;
+}
+
+.team-profile-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: var(--rounded);
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.team-profile-text {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.team-profile-name {
+  font-family: var(--heading);
+  font-size: 1.3rem;
+  font-weight: var(--semi-bold);
+  line-height: var(--compact);
+}
+
+.team-profile-name-en {
+  margin-left: 8px;
+  font-family: var(--heading);
+  color: var(--gray);
+}
+
+.team-profile-role {
+  margin-top: 5px;
+  color: var(--gray);
+}
+
+.team-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 15px;
+  margin-top: 5px;
+  margin-left: -10px;
+}
+
+.team-profile-bio {
+  margin-top: 15px;
+}
+
+.team-profile-bio > :first-child {
+  margin-top: 0;
+}
+
+.team-profile-bio > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .team-profile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .team-profile-links {
+    justify-content: center;
+  }
+}
+
 /*# sourceMappingURL=publications.css.map */
