@@ -49,11 +49,7 @@ nav:
 
 {% include section.html %}
 
-<!--
-{% include section.html background="images/background.jpg" dark=true %}
--->
-
-### Working/ed with diverse collaborators research-wise
+### Past and Present Collaborators
 
 {% capture content %}
 
