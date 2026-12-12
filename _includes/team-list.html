@@ -9,7 +9,11 @@
     style   "list" for a plain bullet list without portraits (used for
             alumni): each line is the member's name, what they were here
             (description) and where they are now (affiliation).
+            "profile" for a wide block per member with the photo on the
+            left and name, role, links and (with bio=true) the member
+            page's text on the right (used for the PI).
             default: portrait grid.
+    bio     with style="profile": true to show the member page's text.
 
   folding styles are shared with the publication sections in
   _styles/publications.scss. no paging or search here, so the member
@@ -59,6 +63,55 @@
           {% endfor %}
         {% endfor %}
       </ul>
+    {% elsif include.style == "profile" %}
+      {% for role in roles %}
+        {% assign role_name = role | strip %}
+        {% assign role_members = site.members | where: "role", role_name %}
+        {% for member in role_members %}
+          <div class="team-profile">
+            <a
+              href="{{ member.url | relative_url | uri_escape }}"
+              class="team-profile-image"
+              aria-label="{{ member.name | default: "member link" | regex_strip }}"
+            >
+              <img
+                src="{{ member.image | relative_url | uri_escape }}"
+                alt="member portrait"
+                loading="lazy"
+                {% include fallback.html %}
+              >
+            </a>
+            <div class="team-profile-text">
+              <a
+                href="{{ member.url | relative_url | uri_escape }}"
+                class="team-profile-name"
+              >{{ member.name_ko | default: member.name }}</a>
+              {% if member.name_ko %}
+                <span class="team-profile-name-en">{{ member.name }}</span>
+              {% endif %}
+              {% if member.description or member.affiliation %}
+                <div class="team-profile-role">
+                  {{ member.description }}{% if member.description and member.affiliation %}, {% endif %}{{ member.affiliation }}
+                </div>
+              {% endif %}
+              {% if member.links %}
+                <div class="team-profile-links">
+                  {% for link in member.links %}
+                    {% assign key = link[0] %}
+                    {% assign value = link[1] %}
+                    {% include button.html type=key link=value style="bare" %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if include.bio %}
+                <div class="team-profile-bio">
+                  {{ member.content | markdownify }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
     {% else %}
       {% for role in roles %}
         {% assign role_name = role | strip %}
