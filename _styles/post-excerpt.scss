@@ -81,3 +81,15 @@ $wrap: 800px;
   margin-top: -10px !important;
   font-style: italic;
 }
+
+// participants line under a project row (see _includes/project.html)
+.project-participants {
+  width: 100%;
+  margin-top: -10px !important;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.project-participants-label {
+  font-weight: var(--semi-bold);
+}

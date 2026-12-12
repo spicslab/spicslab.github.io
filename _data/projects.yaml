@@ -5,6 +5,8 @@
   fit: contain
   link: https://github.com/spicslab-kr/HORT
   description: (AVAILABLE SOON) Side-channel hardened TEE assistance to mitigate the heavy HE overheads
+  authors:
+    - Kevin Nam
 
 
 - title: Attestamp
@@ -14,6 +16,10 @@
   fit: contain
   link: https://github.com/spicslab-kr/tee-blockchain
   description: (AVAILABLE SOON) Attest your code in a Trusted Execution Environment (TEE) as trustworthy to 3rd parties.
+  authors:
+    - Kevin Nam
+    - Sunghyun Park
+    - Changmin Lee
 
 
 - title: HephAgent
@@ -23,6 +29,9 @@
   fit: contain
   link: https://github.com/spicslab-kr/HephAgent
   description: An agentic AI system for automated, efficient software development.
+  authors:
+    - Kevin Nam
+    - Sunghyun Park
 
 - title: KPQC-KCMVP Project
   group: open-sourced
@@ -30,3 +39,7 @@
   fit: contain
   link: https://github.com/spicslab-kr/kcmvp-kpqc
   description: (Available soon) A cryptographic module based on AWS-LC (AWS-LC-FIPS-3.1.0) that targets KCMVP (the Korean Cryptographic Module Validation Program).
+  authors:
+    - Kevin Nam
+    - Sunghyun Park
+    - Changmin Lee

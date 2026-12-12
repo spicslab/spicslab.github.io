@@ -1,6 +1,10 @@
 {% comment %}
   project row in the style of post-excerpt.html (see projects/index.md).
   set fit="contain" to show the whole image (e.g. a logo) instead of cropping.
+  authors (a list of names in _data/projects.yaml) are shown as participants,
+  each linked to their member page when the name matches one. the names are
+  part of the row text, so the page search (and the "Projects" button on
+  member pages) can filter projects by participant.
 {% endcomment %}
 
 <div class="post-excerpt-container">
@@ -35,6 +39,24 @@
       {% if include.description %}
         <p>
           {{ include.description | markdownify | remove: "<p>" | remove: "</p>" }}
+        </p>
+      {% endif %}
+
+      {% if include.authors and include.authors.size > 0 %}
+        {% capture participants %}
+          {%- for author in include.authors -%}
+            {%- assign member = site.members | where: "name", author | first -%}
+            {%- if member -%}
+              <a href="{{ member.url | relative_url | uri_escape }}">{{ author }}</a>
+            {%- else -%}
+              {{ author }}
+            {%- endif -%}
+            {%- unless forloop.last %}, {% endunless -%}
+          {%- endfor -%}
+        {% endcapture %}
+        <p class="project-participants">
+          <span class="project-participants-label">Participants:</span>
+          {{ participants | strip }}
         </p>
       {% endif %}
     </div>
