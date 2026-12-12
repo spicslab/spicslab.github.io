@@ -21,7 +21,7 @@ layout: default
 {% endif %}
 
 {% capture query -%}
-  {% for alias in aliases %}"{{ alias }}"{% unless forloop.last %} {% endunless %}{% endfor %}
+  {% for alias in aliases %}"{{ alias }}" {% endfor %}
 {%- endcapture %}
 {% assign query = query | strip | uri_escape %}
 
