@@ -9,7 +9,7 @@
   align-items: center;
   flex-direction: column;
   margin: 20px;
-  width: 175px;
+  width: 120px;
   max-width: calc(100% - 20px - 20px);
   text-decoration: none;
 }
@@ -37,7 +37,7 @@
   border-radius: 999px;
   background: var(--background);
   box-shadow: var(--shadow);
-  transform: translate(14%, 14%);
+  transform: translate(-25%, -25%);
 }
 
 .portrait[data-style=small] .icon {
@@ -51,9 +51,9 @@
 
 .portrait-image {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   aspect-ratio: 1/1;
-  border-radius: 999px;
+  border-radius: var(--rounded);
   object-fit: cover;
   box-shadow: var(--shadow);
 }
@@ -68,8 +68,15 @@
   font-weight: var(--semi-bold);
 }
 
+.portrait-name-en {
+  font-family: var(--heading);
+  font-size: 0.85rem;
+  line-height: var(--compact);
+}
+
 .portrait[data-style=tiny] .portrait-description,
-.portrait[data-style=tiny] .portrait-affiliation {
+.portrait[data-style=tiny] .portrait-affiliation,
+.portrait[data-style=tiny] .portrait-name-en {
   display: none;
 }
 

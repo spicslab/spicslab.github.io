@@ -1,3 +1,4 @@
+@charset "UTF-8";
 details.pub-section {
   margin: 40px 0 20px 0;
   padding: 0;
@@ -169,6 +170,32 @@ details.pub-section {
 
 .team-section > .pub-body {
   text-align: center;
+}
+
+.team-list {
+  margin: 0;
+  padding-left: 25px;
+  text-align: left;
+}
+
+.team-list-item {
+  margin: 10px 0;
+  line-height: var(--compact);
+}
+
+.team-list-name {
+  font-weight: var(--semi-bold);
+}
+
+.team-list-role::before,
+.team-list-now::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--gray);
+}
+
+.team-list-now {
+  color: var(--gray);
 }
 
 /*# sourceMappingURL=publications.css.map */

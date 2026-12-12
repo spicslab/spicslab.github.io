@@ -72,4 +72,15 @@
   font-style: italic;
 }
 
+.project-participants {
+  width: 100%;
+  margin-top: -10px !important;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.project-participants-label {
+  font-weight: var(--semi-bold);
+}
+
 /*# sourceMappingURL=post-excerpt.css.map */
