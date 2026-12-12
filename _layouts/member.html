@@ -2,6 +2,31 @@
 layout: default
 ---
 
+{% comment %}
+  every member page gets "Publications" and "Projects" buttons under the
+  portrait. they open those pages filtered by the member's name (and aliases,
+  if any) through the ?search= url param that _scripts/search.js reads on
+  load, so only entries naming this member are shown.
+{% endcomment %}
+
+{% assign aliases = page.aliases
+  | default: page.name
+  | default: page.title
+  | join: ","
+  | split: ","
+  | array_filter
+%}
+
+{% capture query -%}
+  {% for alias in aliases %}"{{ alias }}"{% unless forloop.last %} {% endunless %}{% endfor %}
+{%- endcapture %}
+{% assign query = query | strip | uri_escape %}
+
+{% capture publications_link %}publications/?search={{ query }}{% endcapture %}
+{% capture projects_link %}projects/?search={{ query }}{% endcapture %}
+{% capture publications_tooltip %}Publications by {{ page.name }}{% endcapture %}
+{% capture projects_tooltip %}Projects with {{ page.name }}{% endcapture %}
+
 {% capture floatcontent %}
 
 {% include portrait.html lookup=page.slug %}
@@ -12,6 +37,22 @@ layout: default
     {% assign value = link[1] %}
     {% include button.html type=key link=value style="bare" %}<br>
   {% endfor %}
+  {%
+    include button.html
+    icon="fa-solid fa-microscope"
+    text="Publications"
+    tooltip=publications_tooltip
+    link=publications_link
+    style="bare"
+  %}<br>
+  {%
+    include button.html
+    icon="fa-solid fa-box-open"
+    text="Projects"
+    tooltip=projects_tooltip
+    link=projects_link
+    style="bare"
+  %}<br>
 </div>
 
 {% endcapture %}
@@ -19,35 +60,3 @@ layout: default
 {% include float.html content=floatcontent %}
 
 {{ content }}
-
-{% assign aliases = page.aliases
-  | default: page.name
-  | default: page.title
-  | join: ","
-  | split: ","
-  | array_filter
-%}
-
-{% capture search -%}
-  research/?search={% for alias in aliases %}"{{ alias }}" {% endfor %}
-{%- endcapture %}
-
-<!--
-<p class="center">
-  <a href="{{ search | relative_url | uri_escape }}">
-    Search for {{ page.name | default: page.title }}'s papers on the Research page
-  </a>
-</p>
--->
-
-{% capture search -%}
-  blog/?search={{ page.name }}
-{%- endcapture %}
-
-<!--
-<p class="center">
-  <a href="{{ search | relative_url | uri_escape }}">
-    See {{ page.name | default: page.title }}'s posts on the Blog page
-  </a>
-</p>
--->
