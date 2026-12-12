@@ -8,6 +8,8 @@ affiliation: Kyung Hee University
 arrival: 2026-06-12
 ---
 
+Kiho Jeon is a student at Kyung Hee University and has been working with us as an intern since June 2026.
+
 Participating Topics:
 - AI-DLP
 - AI Data Privacy

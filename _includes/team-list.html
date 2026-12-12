@@ -84,9 +84,6 @@
                 href="{{ member.url | relative_url | uri_escape }}"
                 class="team-profile-name"
               >{{ member.name_ko | default: member.name }}</a>
-              {% if member.name_ko %}
-                <span class="team-profile-name-en">{{ member.name }}</span>
-              {% endif %}
               {% if member.description or member.affiliation %}
                 <div class="team-profile-role">
                   {{ member.description }}{% if member.description and member.affiliation %}, {% endif %}{{ member.affiliation }}

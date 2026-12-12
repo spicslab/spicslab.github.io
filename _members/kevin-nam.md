@@ -1,5 +1,6 @@
 ---
 name: Kevin Nam
+name_ko: 남기빈
 image: images/people/kvnam.jpg
 role: pi
 description: Principal Investigator

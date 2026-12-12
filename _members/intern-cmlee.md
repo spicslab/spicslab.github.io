@@ -8,6 +8,8 @@ affiliation: Kyung Hee University
 arrival: 2026-09-11
 ---
 
+Changmin Lee is a student at Kyung Hee University and has been working with us as an intern since September 2026.
+
 Participating Topics:
 - AI Safety
 - MCP Security
