@@ -10,6 +10,6 @@ arrival: 2026-09-11
 
 Changmin Lee is a student at Kyung Hee University and has been working with us as an intern since September 2026.
 
-Participating Topics:
+He is working on:
 - AI Safety
 - MCP Security

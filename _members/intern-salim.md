@@ -10,6 +10,6 @@ arrival: 2026-09-27
 
 Seoah Lim is a student at Ajou University and has been working with us as an intern since September 2026.
 
-Participating Topics:
+She is working on:
 - AI Safety
 - MCP Security

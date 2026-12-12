@@ -10,5 +10,5 @@ arrival: 2026-05-03
 
 Wonhee Kim worked with us as an undergraduate intern from Kyung Hee University and is now at the National Cancer Center.
 
-Worked on:
+She worked on:
 - Secure Harness Design
