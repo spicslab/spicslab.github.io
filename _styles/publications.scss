@@ -184,3 +184,31 @@ details.pub-section {
 .team-section > .pub-body {
   text-align: center;
 }
+
+// plain member list without portraits (team-list.html style="list"), e.g. alumni
+
+.team-list {
+  margin: 0;
+  padding-left: 25px;
+  text-align: left;
+}
+
+.team-list-item {
+  margin: 10px 0;
+  line-height: var(--compact);
+}
+
+.team-list-name {
+  font-weight: var(--semi-bold);
+}
+
+.team-list-role::before,
+.team-list-now::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--gray);
+}
+
+.team-list-now {
+  color: var(--gray);
+}

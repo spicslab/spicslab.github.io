@@ -6,6 +6,10 @@
     id      url anchor for the section (defaults to slugified title)
     roles   comma-separated member roles, listed in this order, e.g. "phd,ms"
     open    true to start unfolded (default: folded)
+    style   "list" for a plain bullet list without portraits (used for
+            alumni): each line is the member's name, what they were here
+            (description) and where they are now (affiliation).
+            default: portrait grid.
 
   folding styles are shared with the publication sections in
   _styles/publications.scss. no paging or search here, so the member
@@ -34,16 +38,39 @@
   </summary>
 
   <div class="pub-body">
-    {% for role in roles %}
-      {% assign role_name = role | strip %}
-      {% capture role_filter %}role == '{{ role_name }}'{% endcapture %}
-      {%
-        include list.html
-        data="members"
-        component="portrait"
-        filter=role_filter
-      %}
-    {% endfor %}
+    {% if include.style == "list" %}
+      <ul class="team-list">
+        {% for role in roles %}
+          {% assign role_name = role | strip %}
+          {% assign role_members = site.members | where: "role", role_name %}
+          {% for member in role_members %}
+            <li class="team-list-item">
+              <a
+                href="{{ member.url | relative_url | uri_escape }}"
+                class="team-list-name"
+              >{{ member.name_ko | default: member.name }}{% if member.name_ko %} ({{ member.name }}){% endif %}</a>
+              {% if member.description %}
+                <span class="team-list-role">{{ member.description }}</span>
+              {% endif %}
+              {% if member.affiliation %}
+                <span class="team-list-now">Now at {{ member.affiliation }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      {% for role in roles %}
+        {% assign role_name = role | strip %}
+        {% capture role_filter %}role == '{{ role_name }}'{% endcapture %}
+        {%
+          include list.html
+          data="members"
+          component="portrait"
+          filter=role_filter
+        %}
+      {% endfor %}
+    {% endif %}
   </div>
 </details>
 </div>

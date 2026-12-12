@@ -37,6 +37,14 @@ nav:
   roles="intern"
 %}
 
+{%
+  include team-list.html
+  title="Alumni"
+  id="alumni"
+  roles="alumni"
+  style="list"
+%}
+
 
 {% include section.html %}
 
@@ -56,6 +64,11 @@ nav:
 {% include figure.html image="images/companies/centralenantes.png" width="80px" %}
 {% include figure.html image="images/companies/yale.png" width="80px" %}
 {% include figure.html image="images/companies/unist.png" width="80px" %}
+{% comment %} korea university logo: shown automatically once images/companies/korea.png is added {% endcomment %}
+{% assign korea_logo = site.static_files | where_exp: "file", "file.path contains 'companies/korea.png'" %}
+{% if korea_logo.size > 0 %}
+{% include figure.html image="images/companies/korea.png" width="80px" %}
+{% endif %}
 
 
 {% endcapture %}
