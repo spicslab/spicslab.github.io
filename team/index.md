@@ -21,7 +21,6 @@ nav:
   id="principal-investigator"
   roles="pi"
   style="profile"
-  bio=true
   open=true
 %}
 

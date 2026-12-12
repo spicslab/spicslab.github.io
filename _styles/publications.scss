@@ -261,35 +261,9 @@ details.pub-section {
   color: var(--gray);
 }
 
-.team-profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 15px;
-  margin-top: 5px;
-  // cancel the bare button's own margin + padding so icons line up with the text
-  margin-left: -10px;
-}
-
-.team-profile-bio {
-  margin-top: 15px;
-}
-
-.team-profile-bio > :first-child {
-  margin-top: 0;
-}
-
-.team-profile-bio > :last-child {
-  margin-bottom: 0;
-}
-
 @media (max-width: 600px) {
   .team-profile {
     flex-direction: column;
     align-items: center;
     text-align: center;
-  }
-
-  .team-profile-links {
-    justify-content: center;
-  }
-}
+  }}
