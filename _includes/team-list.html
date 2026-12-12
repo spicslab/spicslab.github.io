@@ -83,7 +83,7 @@
               <a
                 href="{{ member.url | relative_url | uri_escape }}"
                 class="team-profile-name"
-              >{{ member.name_ko | default: member.name }}</a>
+              >{{ member.name_ko | default: member.name }}{% if member.name_ko %} ({{ member.name }}){% endif %}</a>
               {% if member.description or member.affiliation %}
                 <div class="team-profile-role">
                   {{ member.description }}{% if member.description and member.affiliation %}, {% endif %}{{ member.affiliation }}
