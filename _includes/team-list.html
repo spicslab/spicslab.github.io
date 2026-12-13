@@ -5,6 +5,9 @@
     title   heading text, e.g. "Students"
     id      url anchor for the section (defaults to slugified title)
     roles   comma-separated member roles, listed in this order, e.g. "phd,ms"
+    data    instead of roles: a file in _data (e.g. "visitors") listing people
+            without a member page, each with name and affiliation. always
+            shown as a plain list, names not linked.
     open    true to start unfolded (default: folded)
     style   "list" for a plain bullet list without portraits (used for
             alumni): each line is the member's name, what they were here
@@ -22,11 +25,16 @@
 {% assign roles = include.roles | split: "," %}
 
 {% assign count = 0 %}
-{% for role in roles %}
-  {% assign role_name = role | strip %}
-  {% assign role_members = site.members | where: "role", role_name %}
-  {% assign count = count | plus: role_members.size %}
-{% endfor %}
+{% if include.data %}
+  {% assign people = site.data[include.data] %}
+  {% assign count = people.size %}
+{% else %}
+  {% for role in roles %}
+    {% assign role_name = role | strip %}
+    {% assign role_members = site.members | where: "role", role_name %}
+    {% assign count = count | plus: role_members.size %}
+  {% endfor %}
+{% endif %}
 
 <div class="pub-section-wrapper">
 <details
@@ -40,7 +48,18 @@
   </summary>
 
   <div class="pub-body">
-    {% if include.style == "list" %}
+    {% if include.data %}
+      <ul class="team-list">
+        {% for person in people %}
+          <li class="team-list-item">
+            <span class="team-list-name">{{ person.name }}</span>
+            {% if person.affiliation %}
+              <span class="team-list-role">{{ person.affiliation }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elsif include.style == "list" %}
       <ul class="team-list">
         {% for role in roles %}
           {% assign role_name = role | strip %}

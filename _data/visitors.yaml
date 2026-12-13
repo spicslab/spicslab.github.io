@@ -1,0 +1,8 @@
+# visiting researchers, listed under "Visitors" on the team page
+# (team-list.html data="visitors"). no member page: name and affiliation only.
+
+- name: Pascal Leupers
+  affiliation: CentraleSupélec
+
+- name: Laura Kim
+  affiliation: Microsoft Asia

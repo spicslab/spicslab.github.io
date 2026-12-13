@@ -40,6 +40,13 @@ nav:
 
 {%
   include team-list.html
+  title="Visitors"
+  id="visitors"
+  data="visitors"
+%}
+
+{%
+  include team-list.html
   title="Alumni"
   id="alumni"
   roles="alumni"
