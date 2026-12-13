@@ -77,4 +77,4 @@ nav:
 
 {% endcapture %}
 
-{% include grid.html style="square" cols="8" content=content %}
+{% include logo-marquee.html content=content %}

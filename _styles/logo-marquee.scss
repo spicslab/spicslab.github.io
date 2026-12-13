@@ -1,0 +1,75 @@
+---
+---
+
+// logos moving right to left in a loop: they come in on the right and
+// disappear past the left edge (see _includes/logo-marquee.html)
+
+.logo-marquee {
+  overflow: hidden;
+  margin: 20px 0;
+  // room for the logo shadows, which overflow: hidden would cut off
+  padding: 20px 0;
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee var(--duration, 36s) linear infinite;
+}
+
+// stop while the mouse is over the row
+.logo-marquee:hover .logo-marquee-track,
+.logo-marquee:focus-within .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  // same space after the last logo as between logos, so the copies join up
+  padding-right: 40px;
+}
+
+.logo-marquee .figure {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+// square logos, as in grid.html style="square"
+.logo-marquee img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  max-width: unset;
+  max-height: unset;
+}
+
+// the track holds four copies, so a quarter of it is exactly one copy
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+// reduced motion: one still row that wraps, without the extra copies
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .logo-marquee-group[aria-hidden] {
+    display: none;
+  }
+}

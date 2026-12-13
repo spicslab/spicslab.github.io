@@ -1,0 +1,28 @@
+{% comment %}
+  row of logos that slowly moves right to left and repeats forever: logos
+  come in on the right and disappear past the left edge. it stops while the
+  mouse is over it (collaborators on the team page).
+
+  params:
+    content   the logos, as figure.html includes (same as for grid.html)
+
+  the logos are written out four times and the row moves by one copy per
+  cycle, so it never runs out at the edge while three copies are wider than
+  the page. the speed stays the same whatever the number of logos (4s per
+  logo). visitors whose system asks for reduced motion get one still row
+  instead (see _styles/logo-marquee.scss).
+{% endcomment %}
+
+{% assign logos = include.content | markdownify %}
+{% assign logo_count = logos | split: "<figure" | size | minus: 1 %}
+{% assign duration = logo_count | times: 4 %}
+
+<div class="logo-marquee" style="--duration: {{ duration }}s">
+  <div class="logo-marquee-track">
+    {% for copy in (1..4) %}
+      <div class="logo-marquee-group"{% if copy > 1 %} aria-hidden="true"{% endif %}>
+        {{ logos }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
