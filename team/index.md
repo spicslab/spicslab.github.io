@@ -73,6 +73,8 @@ nav:
 {% if korea_logo.size > 0 %}
 {% include figure.html image="images/companies/korea.png" width="80px" %}
 {% endif %}
+{% include figure.html image="images/companies/datarmor.png" width="80px" %}
+{% include figure.html image="images/companies/mit.png" width="80px" %}
 
 
 {% endcapture %}
