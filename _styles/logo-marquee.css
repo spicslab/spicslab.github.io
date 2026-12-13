@@ -1,0 +1,61 @@
+.logo-marquee {
+  overflow: hidden;
+  margin: 20px 0;
+  padding: 20px 0;
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee var(--duration, 36s) linear infinite;
+}
+
+.logo-marquee:hover .logo-marquee-track,
+.logo-marquee:focus-within .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+}
+
+.logo-marquee .figure {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.logo-marquee img {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  max-width: unset;
+  max-height: unset;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .logo-marquee-group[aria-hidden] {
+    display: none;
+  }
+}
+
+/*# sourceMappingURL=logo-marquee.css.map */
