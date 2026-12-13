@@ -61,6 +61,8 @@
   // square photo with the site's usual slightly rounded corners
   border-radius: var(--rounded);
   object-fit: cover;
+  // id photos are taller than wide: keep the head, crop mostly from the bottom
+  object-position: center 25%;
   box-shadow: var(--shadow);
 }
 

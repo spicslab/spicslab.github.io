@@ -1,7 +1,7 @@
 ---
 name: Kiho Jeon
 name_ko: 전기호
-image: images/characters/apprentice_undergrad_intern.jpg
+image: images/people/khjeon.png
 role: intern
 description: Intern
 affiliation: Kyung Hee University

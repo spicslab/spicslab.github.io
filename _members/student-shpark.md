@@ -1,7 +1,7 @@
 ---
 name: Sunghyun Park
 name_ko: 박성현
-image: images/characters/phd_student_researcher.jpg
+image: images/people/shpark.jpg
 role: ms
 description: MS/PhD Student
 arrival: 2026-08-01

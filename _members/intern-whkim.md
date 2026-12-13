@@ -1,7 +1,7 @@
 ---
 name: Woohyun Kim
 name_ko: 김우현
-image: images/characters/apprentice_undergrad_intern.jpg
+image: images/people/whkim.jpg
 role: intern
 description: Intern
 affiliation: Kyung Hee University
