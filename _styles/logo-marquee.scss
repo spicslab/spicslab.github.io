@@ -55,21 +55,5 @@
   }
 }
 
-// reduced motion: one still row that wraps, without the extra copies
-@media (prefers-reduced-motion: reduce) {
-  .logo-marquee-track {
-    display: block;
-    width: auto;
-    animation: none;
-  }
-
-  .logo-marquee-group {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-
-  .logo-marquee-group[aria-hidden] {
-    display: none;
-  }
-}
+// no prefers-reduced-motion fallback on purpose: the logos scroll for every
+// visitor, even when their system asks for reduced motion

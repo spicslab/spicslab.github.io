@@ -9,8 +9,8 @@
   the logos are written out four times and the row moves by one copy per
   cycle, so it never runs out at the edge while three copies are wider than
   the page. the speed stays the same whatever the number of logos (4s per
-  logo). visitors whose system asks for reduced motion get one still row
-  instead (see _styles/logo-marquee.scss).
+  logo). it scrolls for every visitor, including those whose system asks for
+  reduced motion (see _styles/logo-marquee.scss).
 {% endcomment %}
 
 {% assign logos = include.content | markdownify %}
