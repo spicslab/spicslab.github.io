@@ -42,20 +42,5 @@
     transform: translateX(-25%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .logo-marquee-track {
-    display: block;
-    width: auto;
-    animation: none;
-  }
-  .logo-marquee-group {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
-  }
-  .logo-marquee-group[aria-hidden] {
-    display: none;
-  }
-}
 
 /*# sourceMappingURL=logo-marquee.css.map */
