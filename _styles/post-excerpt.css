@@ -83,4 +83,13 @@
   font-weight: var(--semi-bold);
 }
 
+.post-keywords {
+  color: var(--gray);
+  text-align: left;
+}
+
+.post-keywords-label {
+  font-weight: var(--semi-bold);
+}
+
 /*# sourceMappingURL=post-excerpt.css.map */
