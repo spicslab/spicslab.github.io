@@ -1,10 +1,11 @@
 ---
-title: Privacy-Preserving AI Systems (PPAI)
+title: AI Data Security & Privacy
 image: images/research/icon_ppai.png
-tags:
-  - PETs
-  - AI
-  - Systems
+keywords:
+  - AI Data Loss Prevention (AI-DLP)
+  - Private LLM-RAG
+  - Collaborative Learning
+  - PETs (HE/MPC/TEE)
 ---
 
 ![High-Level Architecture of PP-AI System](/spicslab.github.io/images/research/ppai.png)
@@ -17,7 +18,7 @@ tags:
 
 ### Core Research Themes
 
-&nbsp;&nbsp;Our lab studies ***Privacy-Preserving AI (PP-AI) Systems*** that are both ***secure*** and ***practical***. Rather than treating privacy as a purely cryptographic problem, we view PP-AI as a full-system problem that spans algorithms, compilers, runtimes, hardware platforms, and real AI deployment scenarios. We tackle the privacy-utility-efficiency trade-off through the following research directions:
+&nbsp;&nbsp;Our lab studies ***AI Data Security & Privacy***, aiming to build systems that are both ***secure*** and ***practical***. Rather than treating privacy as a purely cryptographic problem, we view protecting AI data as a full-system problem that spans algorithms, compilers, runtimes, hardware platforms, and real AI deployment scenarios. We tackle the privacy-utility-efficiency trade-off through the following research directions:
 
 * **Private AI as a Service:** Protecting user queries, documents, prompts, and model outputs in cloud-based AI services using PETs such as HE, MPC, ZKP, and TEEs.
 * **On-Device, Edge, and Hybrid AI:** Designing privacy-preserving mechanisms for AI systems that run across smartphones, IoT devices, edge servers, and cloud backends.

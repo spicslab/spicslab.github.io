@@ -1,12 +1,11 @@
 ---
 title: Next-Generation Cryptosystems
 image: images/research/icon_crypto.png
-tags:
-  - Cryptography
-  - PETs
-  - PQC
-  - MPC
-  - Systems
+keywords:
+  - Post-Quantum Crypto
+  - FHE
+  - ZKP
+  - Cryptanalysis
 ---
 
 ![High-Level Architecture of Next-Generation Cryptosystems](/spicslab.github.io/images/research/cryptosystems.png)

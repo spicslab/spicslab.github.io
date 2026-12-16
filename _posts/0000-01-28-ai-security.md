@@ -1,12 +1,11 @@
 ---
 title: AI for Security
 image: images/research/icon_aisecurity.png
-tags:
-  - AI
-  - Security Analysis
-  - AI Agents
-  - Misbehavior Detection
-  - Vulnerability Analysis
+keywords:
+  - LLM-Assisted Vulnerability Analysis
+  - Jailbreak Detection
+  - Agent Workflow Monitoring
+  - AI Red/Blue Teaming
 ---
 
 ![AI-assisted Security Analysis](/spicslab.github.io/images/research/ai_security.png)

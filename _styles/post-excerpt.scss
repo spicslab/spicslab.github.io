@@ -93,3 +93,14 @@ $wrap: 800px;
 .project-participants-label {
   font-weight: var(--semi-bold);
 }
+
+// keywords line under a research topic (see _includes/post-excerpt.html)
+.post-keywords {
+  color: var(--gray);
+  // paragraphs are justified by default, which stretches a short list
+  text-align: left;
+}
+
+.post-keywords-label {
+  font-weight: var(--semi-bold);
+}

@@ -37,8 +37,14 @@
         author=post.author
         published=post.date
         updated=post.last_modified_at
-        tags=post.tags
       %}
+
+      {% if post.keywords and post.keywords.size > 0 %}
+        <p class="post-keywords">
+          <span class="post-keywords-label">Keywords:</span>
+          {{ post.keywords | join: ", " }}
+        </p>
+      {% endif %}
 
       {% assign excerpt = post.content
         | default: ""
