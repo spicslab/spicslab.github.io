@@ -11,6 +11,9 @@
   visitors: their institution) and otherwise the description (students:
   "MS Student"). the full card on a member's own page (lookup) shows the
   english name, description and affiliation.
+
+  alumni show "Now at" before their affiliation; affiliation_prefix (optional
+  front matter) replaces it, e.g. "Joining" for someone about to start there.
 {% endcomment %}
 
 {% if include.lookup %}
@@ -65,7 +68,7 @@
 
     {% if card and member.affiliation %}
       <span class="portrait-affiliation">
-        {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
+        {% if member.role == "alumni" %}{{ member.affiliation_prefix | default: "Now at" }} {% endif %}{{ member.affiliation }}
       </span>
     {% else %}
       {% comment %}
@@ -80,7 +83,7 @@
         {% endif %}
         {% if member.affiliation %}
           <span class="portrait-affiliation">
-            {% if member.role == "alumni" %}Now at {% endif %}{{ member.affiliation }}
+            {% if member.role == "alumni" %}{{ member.affiliation_prefix | default: "Now at" }} {% endif %}{{ member.affiliation }}
           </span>
         {% endif %}
       {% endunless %}

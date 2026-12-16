@@ -11,7 +11,9 @@
     open    true to start unfolded (default: folded)
     style   "list" for a plain bullet list without portraits (used for
             alumni): each line is the member's name, what they were here
-            (description) and where they are now (affiliation).
+            (description) and where they are now (affiliation, after "Now
+            at" or the member's affiliation_prefix, e.g. "Joining").
+            names are not linked to the member pages.
             "profile" for a wide block per member with the photo on the
             left and the name and role on the right (used for the PI).
             default: portrait grid.
@@ -66,15 +68,12 @@
           {% assign role_members = site.members | where: "role", role_name %}
           {% for member in role_members %}
             <li class="team-list-item">
-              <a
-                href="{{ member.url | relative_url | uri_escape }}"
-                class="team-list-name"
-              >{{ member.name_ko | default: member.name }}{% if member.name_ko %} ({{ member.name }}){% endif %}</a>
+              <span class="team-list-name">{{ member.name_ko | default: member.name }}{% if member.name_ko %} ({{ member.name }}){% endif %}</span>
               {% if member.description %}
                 <span class="team-list-role">{{ member.description }}</span>
               {% endif %}
               {% if member.affiliation %}
-                <span class="team-list-now">Now at {{ member.affiliation }}</span>
+                <span class="team-list-now">{{ member.affiliation_prefix | default: "Now at" }} {{ member.affiliation }}</span>
               {% endif %}
             </li>
           {% endfor %}
