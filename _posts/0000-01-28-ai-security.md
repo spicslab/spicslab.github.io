@@ -10,7 +10,7 @@ keywords:
 
 [![A code patch adds a scope check (A). A control run completes, while a test run records a denied tool call (B). The lab mascot rests its hands on the GPU server as an LLM links both pieces of evidence for analyst review.][research-figure]][research-figure]
 
-[research-figure]: {{ '/images/research/ai_security.png' | relative_url }}
+[research-figure]: {{ '/images/research/ai_security.png' | relative_url }}?v=6b91bf654af1
 
 When an AI tool flags a security issue, what evidence should a reviewer check first? We study how a large language model (LLM) can help analysts trace a finding to the code that changed and the events recorded during execution.
 

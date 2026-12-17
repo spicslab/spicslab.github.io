@@ -10,7 +10,7 @@ keywords:
 
 [![An employee asks “I need info”. The RAG app adds internal context containing a secret. The DLP gateway removes the secret before sending the prompt to an external model, which returns a useful answer to the employee. A separate branch shows where a prohibited request stops.][research-figure]][research-figure]
 
-[research-figure]: {{ '/images/research/ppai.png' | relative_url }}
+[research-figure]: {{ '/images/research/ppai.png' | relative_url }}?v=9bad23cd3bf8
 
 Who gets to see the data behind an AI answer? A company may use an external model to work with internal records, a user may need to keep a query private, and several organizations may want to train a model together while keeping their records local. We study how **data loss prevention (DLP)** and **privacy-enhancing technologies (PETs)** can protect that information while keeping it useful for inference and training.
 

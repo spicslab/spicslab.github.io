@@ -11,7 +11,7 @@ keywords:
 
 [![Traffic recorded today may be decrypted by a future quantum computer. A running service adopts ML-KEM for new connections and tests its implementation with AI assistance. Below, FHE lets a server add two encrypted values while the owner keeps the key. A zero-knowledge proof lets a verifier check a claim while its underlying input stays private.][research-figure]][research-figure]
 
-[research-figure]: {{ '/images/research/cryptosystems.png' | relative_url }}
+[research-figure]: {{ '/images/research/cryptosystems.png' | relative_url }}?v=124c1fbd8006
 
 An encrypted email may need to stay private for decades, even as the algorithms and systems that carried it are replaced. We study how to evaluate cryptographic assumptions, migrate deployed services to new algorithms, and make computation on encrypted data practical in software and hardware.
 

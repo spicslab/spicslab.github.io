@@ -11,7 +11,7 @@ keywords:
 
 [![An orchestrator delegates to specialized agents. Prompt injection can enter through a document or tool response, and delegated permissions can widen. The harness checks MCP tool calls against the user’s scope, allowing reads and blocking writes on a read-only task. In the AI data center, documents feed the search index, a snapshot can restore it, and the search service depends on it.][research-figure]][research-figure]
 
-[research-figure]: {{ '/images/research/ai_harness.png' | relative_url }}
+[research-figure]: {{ '/images/research/ai_harness.png' | relative_url }}?v=92b215095933
 
 An AI agent asked to inspect a service may also have access to a tool that can restart it. What determines which action it can take? We study how systems carry a user’s intent and permissions through tool calls, collaboration between agents, and changes to shared infrastructure.
 
