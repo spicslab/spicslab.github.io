@@ -436,7 +436,7 @@
 -->
 
 
-<p><a href="/images/research/cryptosystems.png?v=124c1fbd8006"><img src="/images/research/cryptosystems.png?v=124c1fbd8006" alt="Traffic recorded today may be decrypted by a future quantum computer. A running service adopts ML-KEM for new connections and tests its implementation with AI assistance. Below, FHE lets a server add two encrypted values while the owner keeps the key. A zero-knowledge proof lets a verifier check a claim while its underlying input stays private."></a></p>
+<p><a href="/images/research/cryptosystems.png?v=48ab9f352dbc"><img src="/images/research/cryptosystems.png?v=48ab9f352dbc" alt="Traffic recorded today may be decrypted by a future quantum computer. A running service adopts ML-KEM for new connections. Below, a TEE isolates a running workload, FHE lets a server add encrypted values, and a zero-knowledge proof lets a verifier check a claim while the input stays private."></a></p>
 
 <p>An encrypted email may need to stay private for decades, even as the algorithms and systems that carried it are replaced. We study how to evaluate cryptographic assumptions, migrate deployed services to new algorithms, and make computation on encrypted data practical in software and hardware.</p>
 
@@ -458,7 +458,9 @@
 
 <h2 id="privacy-enhancing-technologies-for-computation--verification">Privacy-Enhancing Technologies for Computation &amp; Verification</h2>
 
-<p><strong>Fully homomorphic encryption (FHE)</strong> lets a server compute on encrypted inputs and return an encrypted result. We measure which operations account for most of the runtime and compare software optimizations with hardware acceleration. A <strong>zero-knowledge proof (ZKP)</strong> lets a verifier check a claim about private data while its holder keeps the underlying secret. Our applied cryptography work includes collaborations with ETRI and Datarmor.</p>
+<p>A <strong>trusted execution environment (TEE)</strong> uses hardware to isolate a workload while it processes private data. <strong>Fully homomorphic encryption (FHE)</strong> lets a server compute on ciphertext while the data owner keeps the decryption key. In our LOHEN work, we studied how choosing an encryption configuration for each neural-network layer affects inference time and accuracy. We also compare software optimizations with hardware acceleration. <a href="https://www.usenix.org/conference/usenixsecurity25/presentation/nam-lohen">LOHEN, USENIX Security 2025</a></p>
+
+<p>A <strong>zero-knowledge proof (ZKP)</strong> lets a verifier check a claim about private data while its holder keeps the underlying secret. Our applied cryptography work includes collaborations with ETRI and Datarmor.</p>
 
 <p>These problems lead to work in cryptographic engineering, module evaluation, and accelerator design. Apple’s iMessage rollout shows what a post-quantum migration looks like in a widely used product. FHE developer Zama announced a $57 million Series B in 2025. <a href="https://security.apple.com/blog/imessage-pq3/">Apple’s PQ3 design</a> · <a href="https://www.zama.org/post/announcing-the-zama-confidential-blockchain-protocol">Zama’s funding announcement</a></p>
   </section>
