@@ -2,31 +2,31 @@
 title: AI Data Security & Privacy
 image: images/research/icon_ppai.png
 keywords:
-  - AI Data Loss Prevention (AI-DLP)
-  - Private LLM-RAG
-  - Collaborative Learning
-  - PETs (HE/MPC/TEE)
+  - Trusted Execution Environments (TEEs)
+  - AI Data Loss Prevention (AI-DLP) & Prompt Sanitization
+  - Private LLM Inference & Retrieval
+  - Collaborative Learning & Secure Aggregation
 ---
 
-[![An employee asks “I need info”. The RAG app adds internal context containing a secret. The DLP gateway removes the secret before sending the prompt to an external model, which returns a useful answer to the employee. A separate branch shows where a prohibited request stops.][research-figure]][research-figure]
+[![A RAG app adds an internal secret to an employee’s prompt. Inside the AI-DLP gateway, a purple trusted execution environment encloses the prompt sanitizer and its policy check. The gateway sends the sanitized prompt to the external model or blocks a prohibited request. The answer returns to the employee.][research-figure]][research-figure]
 
-[research-figure]: {{ '/images/research/ppai.png' | relative_url }}?v=9bad23cd3bf8
+[research-figure]: {{ '/images/research/ppai.png' | relative_url }}?v=88c2b33ac9ed
 
-Who gets to see the data behind an AI answer? A company may use an external model to work with internal records, a user may need to keep a query private, and several organizations may want to train a model together while keeping their records local. We study how **data loss prevention (DLP)** and **privacy-enhancing technologies (PETs)** can protect that information while keeping it useful for inference and training.
+A prompt sanitizer has to read the very information it is meant to protect. We focus on **trusted execution environments (TEEs)** among the privacy-enhancing technologies (PETs) for this task. In the **AI data loss prevention (AI-DLP)** gateway shown above, hardware isolates the sanitizer’s code and working memory from the surrounding host software. Inside that boundary, the sanitizer inspects the original prompt and applies the organization’s policy before anything is sent to an external model.
 
-## AI-DLP & Prompt Sanitization
+## AI-DLP & Prompt Sanitization Inside a TEE
 
-An employee asks an AI assistant for information. With retrieval-augmented generation (RAG), the application adds relevant passages from internal records to the question. Those passages can introduce a secret the employee never typed. In the figure, the AI-DLP gateway removes the secret before the request leaves the organization. The external model uses the remaining context to answer the employee. The gateway can also block an entire request when policy prohibits sending it. [AI Gateway request blocking](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/)
+An employee asks an AI assistant for information. With retrieval-augmented generation (RAG), the application adds passages from internal records to the question. Those passages can introduce a secret the employee never typed. In the figure, the sanitizer inside the TEE removes the secret and keeps the details the external model needs to answer. When policy prohibits sending the request altogether, the gateway blocks it. [AI Gateway request blocking](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/)
 
 We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task. [Prεεmpt, NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s1277-paper.pdf) · [VAGUE-Gate, IJCNLP–AACL 2025](https://aclanthology.org/2025.ijcnlp-long.194/)
 
 We collaborate with Datarmor on AI-DLP [Platform](https://datarmor.ai/product-pii/).
 
-## Private Inference & Retrieval
+## TEE-Based Private Inference & Retrieval
 
-Some tasks need the original data. Can a user search a private document collection without revealing the query to the search provider? Can a provider run a model on a confidential input while also protecting its model weights?
+Before trusting a remote service with a private query, how can a client check which software will handle it? **Remote attestation** lets the client check evidence about the TEE and its workload against an expected configuration. Our work on MeetGo explored this question for remote applications on FPGA hardware. [MeetGo, IEEE Access](https://doi.org/10.1109/ACCESS.2021.3069223) · [Remote attestation architecture](https://www.rfc-editor.org/rfc/rfc9334.html)
 
-We study cryptographic and hardware-based approaches to these questions. **Homomorphic encryption** lets a server compute on encrypted inputs. A **trusted execution environment (TEE)** isolates code and data during computation. Our research examines what protection each approach offers and how its design affects accuracy and latency. Our work on encrypted neural network inference explores this trade-off directly. [LOHEN, USENIX Security 2025](https://www.usenix.org/conference/usenixsecurity25/presentation/nam-lohen)
+For private AI services, we study which parts of retrieval and inference need to run inside the TEE. If a protected model receives a confidential query, what might the search index or application logs still reveal outside that boundary? We examine that exposure alongside the latency and memory cost of protecting more of the workload.
 
 These questions also shape commercial AI infrastructure. In 2026, Intel Capital participated in [confidential AI company OPAQUE’s $24 million Series B](https://www.intelcapital.com/opaque-raises-24m-series-b-at-300m-valuation-to-advance-confidential-ai-for-the-enterprise/).
 
