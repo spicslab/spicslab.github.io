@@ -3,47 +3,36 @@ title: Next-Generation Cryptosystems
 image: images/research/icon_crypto.png
 keywords:
   - Post-Quantum Crypto
+  - Crypto Agility
   - FHE
   - ZKP
   - Cryptanalysis
 ---
 
-![High-Level Architecture of Next-Generation Cryptosystems](/spicslab.github.io/images/research/cryptosystems.png)
+[![Traffic recorded today may be decrypted by a future quantum computer. A running service adopts ML-KEM for new connections and tests its implementation with AI assistance. Below, FHE lets a server add two encrypted values while the owner keeps the key. A zero-knowledge proof lets a verifier check a claim while its underlying input stays private.][research-figure]][research-figure]
 
-&nbsp;&nbsp;Cryptography has traditionally been used to protect **data at rest** and **data in transit**. For example, symmetric-key encryption such as AES protects stored files and databases, while public-key cryptography such as RSA has played a central role in secure communication, authentication, and key exchange. These cryptosystems remain essential, but modern computing systems now face a broader challenge: sensitive data is not only stored or transmitted — it is continuously processed, analyzed, shared, and used by cloud services, AI models, and distributed applications.
+[research-figure]: {{ '/images/research/cryptosystems.png' | relative_url }}
 
-&nbsp;&nbsp;This creates the need to protect **data in use**. Privacy regulations and compliance requirements such as GDPR, HIPAA, and other data protection frameworks have increased the importance of minimizing unnecessary data exposure throughout the entire computing lifecycle. At the same time, AI-driven services often require access to sensitive user queries, medical records, financial data, enterprise documents, or personal context. If useful computation always requires plaintext access, then privacy and utility remain in conflict. Next-generation cryptosystems aim to resolve this tension by enabling computation, collaboration, verification, and learning while reducing exposure of sensitive information.
+An encrypted email may need to stay private for decades, even as the algorithms and systems that carried it are replaced. We study how to evaluate cryptographic assumptions, migrate deployed services to new algorithms, and make computation on encrypted data practical in software and hardware.
 
-&nbsp;&nbsp;Another major shift comes from quantum computing. Large-scale quantum computers may eventually break widely deployed public-key cryptosystems based on integer factorization or discrete logarithms. This motivates the study of **Post-Quantum Cryptography (PQC)**, which aims to provide cryptographic mechanisms that remain secure even against quantum-capable adversaries. In other words, next-generation cryptography is needed not only for privacy-preserving computation today, but also for long-term security in the post-quantum era.
+## Cryptanalysis, HNDL & Crypto Agility
 
-&nbsp;&nbsp;Our lab studies ***Next-Generation Cryptosystems*** that can serve as practical foundations for secure and private computing. We are interested not only in cryptographic primitives, but also in how they can be designed, optimized, implemented, and integrated into real systems. This includes Fully Homomorphic Encryption (FHE), Multi-Party Computation (MPC), Post-Quantum Cryptography (PQC), Zero-Knowledge Proofs (ZKP), and emerging privacy frameworks such as PAC privacy.
+Cryptanalysis tests the assumptions a cryptosystem relies on. In 2022, researchers broke SIKE, then a candidate for post-quantum key establishment, using a classical computer. The result took a promising design out of consideration for standardization. [NIST’s fourth-round report](https://csrc.nist.gov/pubs/ir/8545/final)
 
-&nbsp;&nbsp;Fully Homomorphic Encryption allows computation directly over encrypted data, making it a powerful tool for protecting data in use. MPC enables multiple parties to compute jointly without revealing their private inputs. ZKP allows one party to prove that a statement or computation is correct without revealing the underlying secret information. PAC privacy explores privacy guarantees from a learning-theoretic perspective: instead of asking only whether individual records are hidden, it considers what an adversary can reliably infer from released data or model behavior. This perspective is increasingly relevant for AI systems, where privacy leakage may occur through predictions, embeddings, prompts, or learned representations rather than through direct data disclosure.
+In a **harvest now, decrypt later (HNDL)** scenario, an observer records traffic protected by a quantum-vulnerable key exchange and keeps it in the hope that a future quantum computer can recover the keys. A later upgrade protects new connections. The archived traffic still depends on the key exchange used when it was sent. [NIST on HNDL](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography)
 
-### Core Research Themes
+**Crypto agility** is the ability to replace cryptographic algorithms while keeping deployed services secure and operational. The figure shows a transition to **post-quantum cryptography (PQC)** using ML-KEM, a NIST standard for establishing a shared secret. During migration, teams need to test which clients can still connect and verify which key exchange each connection actually negotiates. [NIST guidance on crypto agility](https://doi.org/10.6028/NIST.CSWP.39-upd1) · [ML-KEM standard](https://doi.org/10.6028/NIST.FIPS.203)
 
-&nbsp;&nbsp;Our lab explores ***Next-Generation Cryptosystems*** through the following research directions:
+AI-assisted analysis also changes how teams assess deployed cryptography. In December 2026, NIST called for reassessing how long quantum-vulnerable algorithms can protect sensitive data and for accelerating PQC migration in high-risk systems. At the implementation level, Google used AI-assisted testing to find a flaw in OpenSSL. Microsoft used AI to help write proofs that an independent checker verified against a specification of ML-KEM. [NIST statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security) · [Google’s OpenSSL testing](https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html) · [Microsoft’s ML-KEM verification](https://www.microsoft.com/en-us/research/blog/verifying-rust-cryptography-in-symcrypt-from-standards-to-code/)
 
-* **Fully Homomorphic Encryption Systems:** Designing and optimizing FHE-based systems that support practical privacy-preserving computation, including AI inference, secure data analytics, and encrypted database operations.
-* **Secure Multi-Party Computation Protocols:** Studying efficient MPC protocols for collaborative computation, private data sharing, federated analytics, and distributed AI workloads.
-* **Post-Quantum Cryptography:** Investigating cryptographic mechanisms that remain secure against quantum-capable adversaries and can be deployed in practical computing systems.
-* **Zero-Knowledge and Verifiable Computation:** Exploring mechanisms that allow systems to prove correctness, compliance, or authorization without revealing sensitive internal data.
-* **PAC Privacy and Emerging Privacy Models:** Studying privacy guarantees that capture what can be learned, inferred, or predicted from data-driven and AI-driven systems.
-* **Efficient Cryptographic Implementations:** Optimizing cryptographic workloads across software, hardware, accelerators, and heterogeneous computing platforms.
+## PQC in Deployed Systems
 
----
+We work closely with researchers abroad on how PQC is deployed in practice. In a joint study with the University of Tennessee, Knoxville, we followed email across submission, relay, and access. Each connection negotiates its own protection. Among eight providers we tested, five accepted a post-quantum connection for incoming mail, but only two negotiated one when sending to our test receiver. [*They Will See Johnny’s Message*, 2026 preprint](https://arxiv.org/abs/2610.36145)
 
-#### Key Sub-Topics & Keywords
+Deployment also depends on the cryptographic modules that applications call. We worked on an AWS-LC-based module targeting KCMVP, Korea’s cryptographic module validation program. [KPQC-KCMVP Project]({{ '/projects/' | relative_url }}?search=KPQC-KCMVP)
 
-To give you an idea of potential topics you may be interested in, our research includes, but is not limited to:
+## Privacy-Enhancing Technologies for Computation & Verification
 
-1. **Fully Homomorphic Encryption for AI and secure computation**
-2. **MPC protocols for collaborative and distributed computing**
-3. **Post-quantum cryptographic systems and deployment**
-4. **Zero-knowledge proofs and verifiable computation**
-5. **PAC privacy and learning-theoretic privacy guarantees**
-6. **Hardware-aware and system-level optimization of cryptographic workloads**
-7. **Cryptographic compilers, runtimes, and programming models**
-8. **Integration of FHE, MPC, ZKP, PQC, and TEE-based systems**
+**Fully homomorphic encryption (FHE)** lets a server compute on encrypted inputs and return an encrypted result. We measure which operations account for most of the runtime and compare software optimizations with hardware acceleration. A **zero-knowledge proof (ZKP)** lets a verifier check a claim about private data while its holder keeps the underlying secret. Our applied cryptography work includes collaborations with ETRI and Datarmor.
 
-**Student Note:** If you are interested in systems, security, and performance optimization, this field may be a good fit for you. You will study how modern cryptographic techniques can protect sensitive data not only when it is stored or transmitted, but also when it is being used. You will also learn why practical cryptography is not only about mathematics and proving security, but also about making secure systems efficient, deployable, and usable in real-world AI, cloud, and distributed computing environments.
+These problems lead to work in cryptographic engineering, module evaluation, and accelerator design. Apple’s iMessage rollout shows what a post-quantum migration looks like in a widely used product. FHE developer Zama announced a $57 million Series B in 2025. [Apple’s PQ3 design](https://security.apple.com/blog/imessage-pq3/) · [Zama’s funding announcement](https://www.zama.org/post/announcing-the-zama-confidential-blockchain-protocol)

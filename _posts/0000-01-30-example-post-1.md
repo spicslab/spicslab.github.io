@@ -6,40 +6,31 @@ keywords:
   - MAS/MCP Security
   - Prompt Injection
   - Runtime Policy Enforcement
-  - AI Cyber Resilience
+  - AIDC Security & Cyber Resilience
 ---
 
-![High-Level Architecture of Secure AI Agent Harness](/spicslab.github.io/images/research/ai_harness.png)
+[![An orchestrator delegates to specialized agents. Prompt injection can enter through a document or tool response, and delegated permissions can widen. The harness checks MCP tool calls against the user’s scope, allowing reads and blocking writes on a read-only task. In the AI data center, documents feed the search index, a snapshot can restore it, and the search service depends on it.][research-figure]][research-figure]
 
-&nbsp;&nbsp;AI agents are rapidly moving beyond simple question answering. They can now retrieve documents, call tools, access databases, write code, communicate with other agents, and make decisions across complex workflows. As these agents become more capable, they are also becoming part of the computing system itself. This raises an important question: **How can we safely control AI agents that can observe, decide, act, and communicate?**
+[research-figure]: {{ '/images/research/ai_harness.png' | relative_url }}
 
-&nbsp;&nbsp;Our lab studies ***AI Agent Security*** through harnesses and guardrails: system-level security layers that manage and constrain AI-agent behavior. A useful analogy is to think of an AI agent as a new kind of CPU. The agent reasons and decides what to do next, while databases, documents, tools, APIs, memory, and other agents act like memory and I/O devices. In this analogy, the harness plays the role of an operating system: it mediates access, enforces permissions, isolates risky behavior, monitors execution, and records security-relevant events.
+An AI agent asked to inspect a service may also have access to a tool that can restart it. What determines which action it can take? We study how systems carry a user’s intent and permissions through tool calls, collaboration between agents, and changes to shared infrastructure.
 
-&nbsp;&nbsp;Without such security measurements, AI agents may become unsafe system components. They may access sensitive data unnecessarily, follow malicious instructions hidden in retrieved documents, call dangerous tools, leak private context, consume excessive resources, or communicate insecurely with other agents. Therefore, securing AI-agent systems requires more than making the underlying model “safer.” We need a practical security architecture that controls the entire agent workflow.
+## Agent Guardrails & Runtime Policy Enforcement
 
-### Core Research Themes
+A *guardrail* is a safeguard that constrains what an agent can do. One challenge is **prompt injection**. An agent may interpret text in a retrieved document or tool response as an instruction. We study how the software that runs the agent checks a proposed action against the user’s permissions before a tool executes it. The tool, its arguments, and the resource it would affect all matter. We evaluate both the unauthorized actions that get through and the legitimate tasks that users can still complete.
 
-&nbsp;&nbsp;Our lab explores ***AI Agent Security*** through three closely connected security tracks:
+## Multi-Agent Systems & MCP Security
 
-* **Data Privacy Layer:** Protecting the sensitive data that AI agents observe, retrieve, store, and generate. This includes user prompts, documents, embeddings, memory, logs, database records, and intermediate reasoning artifacts. We study techniques such as **Privacy-Enhancing Technologies (PETs), Homomorphic Encryption, Secure Multi-Party Computation, TEEs, access control, private retrieval, privacy-aware memory, and secure logging** to reduce unnecessary data exposure in AI-agent workflows.
+In a **multi-agent system (MAS)**, one agent can delegate work to another that has different tools or broader privileges. If a user authorizes the first agent to read a file, what prevents a second agent from modifying it on the user’s behalf? We study how permissions carry across delegation and how to trace a tool call back to the request that authorized it.
 
-* **System Flow Security Layer:** Controlling how AI agents interact with tools, files, APIs, databases, execution environments, and external services. This layer focuses on techniques such as **Trusted Execution Environments, sandboxing, process isolation, containerization, capability-based access control, tool-use policies, workflow verification, audit logging, and human-in-the-loop approval**. The goal is to ensure that AI agents can only perform authorized actions under controlled conditions.
+The **Model Context Protocol (MCP)** gives AI applications a common way to connect to tools and data sources. We study which tools an application exposes to each agent, which resources those tools may access, and when an action requires explicit approval. Our lab develops an agent system for software development, [HephAgent](https://github.com/spicslab-kr/HephAgent).
 
-* **AI-Native Security Layer (e.g., AI-DLP):** Defending against attacks that are specific to AI-agent systems. Examples include **prompt injection, jailbreak attempts, RAG poisoning, malicious retrieved documents, poisoned memory, tool manipulation, unsafe agent-to-agent communication, and misleading security evidence**. This layer studies how to detect, prevent, and recover from attacks that manipulate the agent’s reasoning process or decision-making context.
+## AI Data Center Security & Cyber Resilience
 
-&nbsp;&nbsp;Together, these three tracks form an OS-like security architecture for AI agents. The harness should determine what the agent can see, which tools it can call, what data it can modify, how it communicates with other agents, when human approval is required, and how suspicious behavior should be logged, blocked, or escalated.
+In an **AI data center (AIDC)**, a model checkpoint, a search index, or a deployment configuration can be as important to a running service as the server itself. We study how operators can keep track of these assets as agents and services create, copy, modify, or delete them. If an agent-generated document is removed, can the operator still locate its copies and the index entries derived from it?
 
----
+That same knowledge matters during recovery. If a shared asset becomes unavailable, operators need to identify the services that depend on it, contain the disruption, and decide what to restore first. Prof. Nam is a member of the [AIDC Security Working Group](https://www.boannews.com/news/articleView.html?idxno=147760).
 
-#### Key Sub-Topics & Keywords
+## Where This Research Leads
 
-To give you an idea of potential topics you may be interested in, our research includes, but is not limited to:
-
-1. **OS-like runtime security and policy enforcement for AI agents**
-2. **Privacy-preserving retrieval, memory, logging, and tool use**
-3. **TEE, sandboxing, isolation, and capability control for agent workflows**
-4. **Prompt injection, jailbreaking, RAG poisoning, and malicious-context defense**
-5. **AI Data Loss Prevention (AI-DLP)**
-6. **Secure agent-to-agent communication and MCP-style tool interactions**
-
-**Student Note:** If you are interested in operating systems, systems security, AI agents, privacy, and real-world security problems, this field may be a good fit for you. You will study how AI agents interact with data, tools, memory, and other systems, and how to design a harness that keeps those interactions safe. In short, this research asks how we can build the “operating system” that future AI agents need before they can be trusted with important tasks.
+Students interested in AI platform security, cloud infrastructure, or data center operations learn to check permissions before an action, trace what changed afterward, and identify the dependencies needed to restore a service.
