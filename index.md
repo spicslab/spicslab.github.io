@@ -111,9 +111,9 @@ We look forward to meeting you.
 <li><strong>[Oct. 2026]</strong> We are visiting CISC 2026-W. Meet you there.</li>
 <li><strong>[Oct. 2026]</strong> Prof Nam gave a talk at a seminar at UNIST.</li>
 <li><strong>[Sep. 2026]</strong> Prof Nam gave a talk at ETRI (한국전자통신연구원 수도권연구센터).</li>
-<li><strong>[Sep. 2026]</strong> Prof Nam joins the Program Committee of DATE 2027.</li>
 <details>
   <summary>Show More</summary>
+<li><strong>[Sep. 2026]</strong> Prof Nam joins the Program Committee of DATE 2027.</li>
 <li><strong>[Sep. 2026]</strong> Prof Nam gave a talk at OSIA Workshop.</li>
 <li><strong>[Aug. 2026]</strong> Prof Nam gave a talk at KIISE WDSC Workshop.</li>
 <li><strong>[Aug. 2026]</strong> Prof Nam joins the Program Committee of Usenix Security 2027.</li>
