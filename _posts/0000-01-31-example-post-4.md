@@ -30,7 +30,7 @@ For private AI services, we study which parts of retrieval and inference need to
 
 These questions also shape commercial AI infrastructure. In 2026, Intel Capital participated in [confidential AI company OPAQUE’s $24 million Series B](https://www.intelcapital.com/opaque-raises-24m-series-b-at-300m-valuation-to-advance-confidential-ai-for-the-enterprise/).
 
-We collaborate with PrivyWorks on private inference.
+We collaborate with research institutes and companies on private inference.
 
 ## Privacy-Preserving Collaborative Learning
 

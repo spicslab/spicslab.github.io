@@ -27,7 +27,7 @@ AI-assisted analysis also changes how teams assess deployed cryptography. In Dec
 
 ## PQC in Deployed Systems
 
-We work closely with researchers abroad on how PQC is deployed in practice. In a joint study with the University of Tennessee, Knoxville, we followed email across submission, relay, and access. Each connection negotiates its own protection. Among eight providers we tested, five accepted a post-quantum connection for incoming mail, but only two negotiated one when sending to our test receiver. [*They Will See Johnny’s Message*, 2026 preprint](https://arxiv.org/abs/2610.36145)
+We work closely with researchers abroad on how PQC is deployed in practice. In one joint study, we followed email across submission, relay, and access. Each connection negotiates its own protection. Among eight providers we tested, five accepted a post-quantum connection for incoming mail, but only two negotiated one when sending to our test receiver. [*They Will See Johnny’s Message*, 2026 preprint](https://arxiv.org/abs/2610.36145)
 
 Deployment also depends on the cryptographic modules that applications call. We worked on an AWS-LC-based module targeting KCMVP, Korea’s cryptographic module validation program. [KPQC-KCMVP Project]({{ '/projects/' | relative_url }}?search=KPQC-KCMVP)
 
@@ -35,6 +35,6 @@ Deployment also depends on the cryptographic modules that applications call. We 
 
 A **trusted execution environment (TEE)** uses hardware to isolate a workload while it processes private data. **Fully homomorphic encryption (FHE)** lets a server compute on ciphertext while the data owner keeps the decryption key. In our LOHEN work, we studied how choosing an encryption configuration for each neural-network layer affects inference time and accuracy. We also compare software optimizations with hardware acceleration. [LOHEN, USENIX Security 2025](https://www.usenix.org/conference/usenixsecurity25/presentation/nam-lohen)
 
-A **zero-knowledge proof (ZKP)** lets a verifier check a claim about private data while its holder keeps the underlying secret. Our applied cryptography work includes collaborations with ETRI and Datarmor.
+A **zero-knowledge proof (ZKP)** lets a verifier check a claim about private data while its holder keeps the underlying secret. Our applied cryptography work includes collaborations with research institutes and companies.
 
 These problems lead to work in cryptographic engineering, module evaluation, and accelerator design. Apple’s iMessage rollout shows what a post-quantum migration looks like in a widely used product. FHE developer Zama announced a $57 million Series B in 2025. [Apple’s PQ3 design](https://security.apple.com/blog/imessage-pq3/) · [Zama’s funding announcement](https://www.zama.org/post/announcing-the-zama-confidential-blockchain-protocol)
