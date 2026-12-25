@@ -12,7 +12,7 @@ keywords:
 
 [research-figure]: {{ '/images/research/ppai.png' | relative_url }}?v=88c2b33ac9ed
 
-A prompt sanitizer has to read the very information it is meant to protect. We study **AI data loss prevention (AI-DLP)**: how a gateway can inspect the original prompt and apply the organization’s policy before anything is sent to an external model, without becoming a new place where that information leaks. Privacy-enhancing technologies (PETs) offer several ways to protect the sanitizer itself. One of them, shown above, runs it inside a **trusted execution environment (TEE)**, where hardware isolates its code and working memory from the surrounding host software.
+A prompt sanitizer has to read the very information it is meant to protect. We study **AI data loss prevention (AI-DLP)**: how a gateway can inspect the original prompt and apply the organization’s policy before anything is sent to an external model, without becoming a new place where that information leaks. We draw on privacy-enhancing technologies (PETs) to protect the sanitizer itself.
 
 ## AI-DLP & Prompt Sanitization
 
@@ -20,7 +20,7 @@ An employee asks an AI assistant for information. With retrieval-augmented gener
 
 We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task.
 
-We collaborate with multiple corporates, including [Datarmor](https://datarmor.ai/).
+We collaborate with [multiple corporates](https://datarmor.ai/).
 
 ## TEE-Based Private Inference & Retrieval
 
