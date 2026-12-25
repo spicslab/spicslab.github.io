@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .post-excerpt-container {
   container-type: inline-size;
 }
@@ -90,6 +91,15 @@
 
 .post-keywords-label {
   font-weight: var(--semi-bold);
+}
+
+.project-list-subtitle {
+  color: var(--gray);
+}
+
+.project-list-subtitle::before {
+  content: "·";
+  margin: 0 8px;
 }
 
 /*# sourceMappingURL=post-excerpt.css.map */
