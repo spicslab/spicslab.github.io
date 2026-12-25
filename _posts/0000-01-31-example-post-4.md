@@ -18,9 +18,9 @@ A prompt sanitizer has to read the very information it is meant to protect. We f
 
 An employee asks an AI assistant for information. With retrieval-augmented generation (RAG), the application adds passages from internal records to the question. Those passages can introduce a secret the employee never typed. In the figure, the sanitizer inside the TEE removes the secret and keeps the details the external model needs to answer. When policy prohibits sending the request altogether, the gateway blocks it. [AI Gateway request blocking](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/)
 
-We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task. [Prεεmpt, NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s1277-paper.pdf) · [VAGUE-Gate, IJCNLP–AACL 2025](https://aclanthology.org/2025.ijcnlp-long.194/)
+We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task.
 
-We collaborate with Datarmor on AI-DLP [Platform](https://datarmor.ai/product-pii/).
+We collaborate with multiple corporates, including [Datarmor](https://datarmor.ai/).
 
 ## TEE-Based Private Inference & Retrieval
 
