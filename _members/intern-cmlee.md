@@ -2,14 +2,13 @@
 name: Changmin Lee
 name_ko: 이창민
 image: images/people/cmlee.png
-role: intern
-description: Intern
-affiliation: Kyung Hee University
+role: bsms
+description: BS/MS Student
 arrival: 2026-09-11
 ---
 
-Changmin Lee is a student at Kyung Hee University and has been working with us as an intern since September 2026.
+Changmin Lee is a student in the combined BS/MS program at Kyung Hee University. He first joined the lab as an undergraduate intern in September 2026.
 
-He is working on:
+His research interests are:
 - AI Safety
 - MCP Security

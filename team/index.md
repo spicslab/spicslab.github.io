@@ -28,7 +28,7 @@ nav:
   include team-list.html
   title="Students"
   id="students"
-  roles="phd,ms"
+  roles="phd,ms,bsms"
 %}
 
 {%

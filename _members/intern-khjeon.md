@@ -2,14 +2,13 @@
 name: Kiho Jeon
 name_ko: 전기호
 image: images/people/khjeon.png
-role: intern
-description: Intern
-affiliation: Kyung Hee University
+role: bsms
+description: BS/MS Student
 arrival: 2026-06-12
 ---
 
-Kiho Jeon is a student at Kyung Hee University and has been working with us as an intern since June 2026.
+Kiho Jeon is a student in the combined BS/MS program at Kyung Hee University. He first joined the lab as an undergraduate intern in June 2026.
 
-He is working on:
+His research interests are:
 - AI-DLP
 - AI Data Privacy

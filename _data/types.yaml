@@ -18,6 +18,11 @@ ms:
   icon: fa-solid fa-graduation-cap
   description: MS Student
 
+# combined bachelor's-master's program students
+bsms:
+  icon: fa-solid fa-graduation-cap
+  description: BS/MS Student
+
 undergrad:
   icon: fa-solid fa-user-graduate
   description: Undergraduate Student
