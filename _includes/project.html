@@ -7,6 +7,25 @@
   member pages) can filter projects by participant.
 {% endcomment %}
 
+{% if include.style == "list" %}
+  {% comment %}
+    plain bullet instead of a card (projects/index.md, style="list"): the
+    title linked, then the subtitle. the citation-compact class is what the
+    page search and paging look for, so the bullet behaves like an item of
+    the compact publication list.
+  {% endcomment %}
+  <li class="citation-compact project-list-item">
+    <a
+      {% if include.link %}
+        href="{{ include.link | relative_url | uri_escape }}"
+      {% endif %}
+      class="citation-compact-title"
+    >{{ include.title }}</a>
+    {% if include.subtitle %}
+      <span class="project-list-subtitle">{{ include.subtitle }}</span>
+    {% endif %}
+  </li>
+{% else %}
 <div class="post-excerpt-container">
   <div class="post-excerpt">
     {% assign url = include.link | relative_url | uri_escape %}
@@ -62,3 +81,4 @@
     </div>
   </div>
 </div>
+{% endif %}

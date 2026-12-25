@@ -104,3 +104,13 @@ $wrap: 800px;
 .post-keywords-label {
   font-weight: var(--semi-bold);
 }
+
+// bullet item on the resources page (see _includes/project.html, style="list")
+.project-list-subtitle {
+  color: var(--gray);
+}
+
+.project-list-subtitle::before {
+  content: "\00b7";
+  margin: 0 8px;
+}

@@ -20,6 +20,8 @@ An employee asks an AI assistant for information. With retrieval-augmented gener
 
 We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task.
 
+For an introduction to data privacy, see [Prof Nam’s lecture for KIISC](https://kiisc.or.kr/bbs/guide/article/5272) (in Korean).
+
 We collaborate with [multiple corporates](https://datarmor.ai/).
 
 ## TEE-Based Private Inference & Retrieval

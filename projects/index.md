@@ -33,5 +33,6 @@ Here you'll find our open-source software, research prototypes, and other resour
   data="projects"
   filter="!group"
   component="project"
+  style="list"
   size="10"
 %}

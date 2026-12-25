@@ -7,7 +7,8 @@
     data       data file to list, e.g. "citations"
     filter     ruby expression to select entries, e.g. "category == 'domestic'"
     component  "citation" (rich, with image) or "citation-compact" (bullet list)
-    style      passed to the component, e.g. "rich"
+    style      passed to the component, e.g. "rich", or "list" for a
+               bullet list of projects
     size       default items per page (5, 10, or 20)
 
   paging and folding behavior is in _scripts/paginate.js,
@@ -32,12 +33,13 @@
   <div class="pub-body">
     <div class="pager pager-top"></div>
 
-    {% if include.component == "citation-compact" %}
+    {% if include.component == "citation-compact" or include.style == "list" %}
       <ul class="pub-items citation-compact-list">
         {%
           include list.html
           data=include.data
           component=include.component
+          style=include.style
           filter=include.filter
         %}
       </ul>
