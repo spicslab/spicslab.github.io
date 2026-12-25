@@ -10,5 +10,5 @@ arrival: 2026-12-01
 
 Jinyong Hwang is a student at Kyung Hee University and has been working with us as an intern since December 2026.
 
-Jinyong is working on:
+He is working on:
 - FHE Systems
