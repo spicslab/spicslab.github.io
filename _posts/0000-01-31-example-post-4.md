@@ -2,8 +2,8 @@
 title: AI Data Security & Privacy
 image: images/research/icon_ppai.png
 keywords:
-  - Trusted Execution Environments (TEEs)
   - AI Data Loss Prevention (AI-DLP) & Prompt Sanitization
+  - Trusted Execution Environments (TEEs)
   - Private LLM Inference & Retrieval
   - Collaborative Learning & Secure Aggregation
 ---
@@ -12,11 +12,11 @@ keywords:
 
 [research-figure]: {{ '/images/research/ppai.png' | relative_url }}?v=88c2b33ac9ed
 
-A prompt sanitizer has to read the very information it is meant to protect. We focus on **trusted execution environments (TEEs)** among the privacy-enhancing technologies (PETs) for this task. In the **AI data loss prevention (AI-DLP)** gateway shown above, hardware isolates the sanitizer’s code and working memory from the surrounding host software. Inside that boundary, the sanitizer inspects the original prompt and applies the organization’s policy before anything is sent to an external model.
+A prompt sanitizer has to read the very information it is meant to protect. We study **AI data loss prevention (AI-DLP)**: how a gateway can inspect the original prompt and apply the organization’s policy before anything is sent to an external model, without becoming a new place where that information leaks. Privacy-enhancing technologies (PETs) offer several ways to protect the sanitizer itself. One of them, shown above, runs it inside a **trusted execution environment (TEE)**, where hardware isolates its code and working memory from the surrounding host software.
 
-## AI-DLP & Prompt Sanitization Inside a TEE
+## AI-DLP & Prompt Sanitization
 
-An employee asks an AI assistant for information. With retrieval-augmented generation (RAG), the application adds passages from internal records to the question. Those passages can introduce a secret the employee never typed. In the figure, the sanitizer inside the TEE removes the secret and keeps the details the external model needs to answer. When policy prohibits sending the request altogether, the gateway blocks it. [AI Gateway request blocking](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/)
+An employee asks an AI assistant for information. With retrieval-augmented generation (RAG), the application adds passages from internal records to the question. Those passages can introduce a secret the employee never typed. The sanitizer removes the secret and keeps the details the external model needs to answer. When policy prohibits sending the request altogether, the gateway blocks it. [AI Gateway request blocking](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/)
 
 We study **prompt sanitization** at this boundary. Removing a name can still leave a person identifiable from the surrounding details. Removing too much can deprive the model of the evidence it needs. We evaluate privacy by testing what the provider can infer from the request and what the answer reveals. We evaluate utility by checking whether the answer the employee receives is faithful to the source and useful for the original task.
 
